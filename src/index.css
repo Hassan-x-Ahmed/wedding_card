@@ -1,0 +1,183 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400&family=Great+Vibes&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#FDFBF7] text-[#2C2C2C] antialiased m-0 p-0 overflow-hidden;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+/* =====================================================
+   1. SCROLL‑DRIVEN FADE + SLIDE (replaces original .reveal)
+   ===================================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: fadeInUp 1s ease-out both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+
+/* =====================================================
+   2. PARALLAX DEPTH (Hero corner flowers & monogram)
+   ===================================================== */
+/* Each flower layer moves at a different speed when the page scrolls */
+.absolute.top-0.left-0,
+.absolute.top-0.right-0,
+.absolute.bottom-0.left-0,
+.absolute.bottom-0.right-0 {
+  animation: parallaxFlower linear both;
+  animation-timeline: scroll();
+  animation-range: 0% 100%;
+  will-change: transform;
+}
+
+/* Top flowers move down slightly (background effect) */
+.absolute.top-0.left-0,
+.absolute.top-0.right-0 {
+  --parallax-speed: -15px;
+}
+
+/* Bottom flowers move up */
+.absolute.bottom-0.left-0,
+.absolute.bottom-0.right-0 {
+  --parallax-speed: 15px;
+}
+
+/* Monogram moves slower for a subtle mid‑layer effect */
+.absolute.top-16 img {
+  animation: parallaxSlow linear both;
+  animation-timeline: scroll();
+  animation-range: 0% 100%;
+  will-change: transform;
+}
+
+@keyframes parallaxFlower {
+  to {
+    transform: translateY(var(--parallax-speed));
+  }
+}
+
+@keyframes parallaxSlow {
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+/* =====================================================
+   3. CINEMATIC ZOOM ON PHOTOS (Ken Burns)
+   ===================================================== */
+/* Any <img> inside a .reveal container that's meant to be a photo */
+.reveal img {
+  animation: kenBurns 2.5s ease-out both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 25%;
+  will-change: transform;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   4. STAGGERED LINE REVEAL FOR TITLES
+   ===================================================== */
+/* Works on .reveal containers that contain multiple text blocks */
+.reveal > * {
+  animation: fadeInUp 0.8s ease-out both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+  animation-delay: calc(var(--reveal-index, 0) * 0.1s);
+}
+
+/* Optionally target specific children if you want more control
+   (e.g. only h1, h2, h3, p inside .reveal) */
+.reveal > h1,
+.reveal > h2,
+.reveal > h3,
+.reveal > p {
+  --reveal-index: 0;
+}
+.reveal > h2 {
+  --reveal-index: 1;
+}
+.reveal > p {
+  --reveal-index: 2;
+}
+.reveal > h1 + p {
+  --reveal-index: 3;
+}
+
+/* =====================================================
+   5. GOLD FOIL LIGHT SWEEP ON MONOGRAM & DIVIDERS
+   ===================================================== */
+/* Any <img> with "monogram" or "divider-icon" in its src */
+img[src*="monogram"],
+img[src*="divider-icon"] {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pseudo‑element that sweeps a metallic highlight across */
+img[src*="monogram"]::after,
+img[src*="divider-icon"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.3) 30%,
+    rgba(255, 255, 240, 0.6) 50%,
+    rgba(212, 175, 55, 0.2) 70%,
+    transparent 100%
+  );
+  animation: foilShine 3s infinite;
+  animation-timeline: view();
+  animation-range: entry 20% cover 60%;
+  pointer-events: none;
+}
+
+@keyframes foilShine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 120%;
+  }
+}
+
+/* For browsers that don’t support animation-timeline,
+   the foil sweep still runs on load – keep it subtle */
+@supports not (animation-timeline: view()) {
+  img[src*="monogram"]::after,
+  img[src*="divider-icon"]::after {
+    animation: foilShine 4s ease-in-out 1s both;
+  }
+}
